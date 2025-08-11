@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Générateur d'Icônes Baby Tracker</title>
+</head>
+<body style="font-family: Arial; padding: 20px; background: white;">
+    <h1 style="color: #2649B2;">🎨 Générateur d'Icônes Baby Tracker</h1>
+    <p>Cliquez sur les boutons pour télécharger les icônes :</p>
+    
+    <div style="margin: 20px 0;">
+        <button onclick="generateIcon(72)" style="padding: 10px; margin: 5px; background: #2649B2; color: white; border: none; border-radius: 5px;">Télécharger 72x72</button>
+        <button onclick="generateIcon(96)" style="padding: 10px; margin: 5px; background: #2649B2; color: white; border: none; border-radius: 5px;">Télécharger 96x96</button>
+        <button onclick="generateIcon(128)" style="padding: 10px; margin: 5px; background: #2649B2; color: white; border: none; border-radius: 5px;">Télécharger 128x128</button>
+        <button onclick="generateIcon(144)" style="padding: 10px; margin: 5px; background: #2649B2; color: white; border: none; border-radius: 5px;">Télécharger 144x144</button>
+    </div>
+    
+    <div style="margin: 20px 0;">
+        <button onclick="generateIcon(152)" style="padding: 10px; margin: 5px; background: #2649B2; color: white; border: none; border-radius: 5px;">Télécharger 152x152</button>
+        <button onclick="generateIcon(192)" style="padding: 10px; margin: 5px; background: #2649B2; color: white; border: none; border-radius: 5px;">Télécharger 192x192</button>
+        <button onclick="generateIcon(384)" style="padding: 10px; margin: 5px; background: #2649B2; color: white; border: none; border-radius: 5px;">Télécharger 384x384</button>
+        <button onclick="generateIcon(512)" style="padding: 10px; margin: 5px; background: #2649B2; color: white; border: none; border-radius: 5px;">Télécharger 512x512</button>
+    </div>
+    
+    <p>Aperçu de l'icône :</p>
+    <canvas id="canvas" style="border: 1px solid #ccc;"></canvas>
+    
+    <script>
+        // Générer automatiquement un aperçu au chargement
+        window.onload = function() {
+            generateIcon(128, false);
+        };
+        
+        function generateIcon(size, download = true) {
+            const canvas = document.getElementById('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            // Fond dégradé
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#2649B2');
+            gradient.addColorStop(1, '#4A74F3');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Emoji bébé
+            const fontSize = size * 0.4;
+            ctx.font = fontSize + 'px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = 'white';
+            ctx.fillText('👶', size/2, size/2);
+            
+            // Télécharger seulement si demandé
+            if (download) {
+                const link = document.createElement('a');
+                link.download = 'icon-' + size + 'x' + size + '.png';
+                link.href = canvas.toDataURL();
+                link.click();
+                alert('Icône ' + size + 'x' + size + ' téléchargée !');
+            }
+        }
+    </script>
+</body>
+</html>
+
